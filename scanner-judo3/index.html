@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#172c43">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Scanner un judoka · Judo 3.0</title>
+  <style>
+    :root{color-scheme:light;--navy:#172c43;--navy-deep:#102135;--paper:#f6f3eb;--white:#fff;--gold:#d8aa59;--ink:#172c43;--muted:#607084;--line:#dce1e6;--error:#9f3434;--success:#236a56}
+    *{box-sizing:border-box}html{background:var(--paper)}body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button:focus-visible,label:focus-within,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button{-webkit-tap-highlight-color:transparent}.app{max-width:620px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px}.mark{width:39px;height:39px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:12px}.brand-name{font-weight:800;letter-spacing:.1em;font-size:13px}.brand-version{color:var(--muted);font-size:11px;letter-spacing:.08em}.close{background:transparent;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--muted)}h1{font-size:31px;line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}.intro{color:var(--muted);margin:0 0 25px;max-width:440px;font-size:15px}.camera-card{position:relative;overflow:hidden;border-radius:25px;background:var(--navy-deep);aspect-ratio:1/1;box-shadow:0 12px 30px #172c4314;isolation:isolate}.video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.camera-shade{position:absolute;inset:0;background:linear-gradient(180deg,#07132255,transparent 35%,transparent 65%,#07132288);pointer-events:none}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 62px;color:#cad3df}.placeholder svg{color:var(--gold);margin-bottom:20px}.placeholder strong{color:var(--white);font-size:19px;font-weight:650;margin-bottom:8px}.placeholder span{font-size:13px;line-height:1.55}.scan-frame{position:absolute;width:64%;height:64%;inset:18%;border-radius:18px;border:1px solid #ffffff30;box-shadow:0 0 0 999px #09152818;pointer-events:none;display:none}.scan-frame:before,.scan-frame:after{content:"";position:absolute;inset:-1px;border:3px solid var(--gold);border-radius:18px;clip-path:polygon(0 0,24% 0,24% 3%,3% 3%,3% 24%,0 24%,0 0,100% 0,100% 24%,97% 24%,97% 3%,76% 3%,76% 0,100% 0,100% 100%,76% 100%,76% 97%,97% 97%,97% 76%,100% 76%,100% 100%,0 100%,0 76%,3% 76%,3% 97%,24% 97%,24% 100%,0 100%)}.scan-hint{position:absolute;bottom:20px;left:15px;right:15px;color:#fff;text-align:center;font-size:12px;letter-spacing:.015em;display:none}.live-badge{position:absolute;left:18px;top:17px;border-radius:999px;background:#0d203ac9;color:#fff;padding:6px 11px;font-size:11px;letter-spacing:.04em;display:none;align-items:center;gap:7px}.live-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}.camera-card.active .placeholder{display:none}.camera-card.active .scan-frame,.camera-card.active .scan-hint{display:block}.camera-card.active .live-badge{display:flex}.status{min-height:56px;padding:17px 2px 13px;color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--error)}.status.success{color:var(--success)}.actions{display:grid;grid-template-columns:1fr;gap:10px}.btn{border-radius:14px;min-height:52px;padding:13px 18px;font-size:14px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;text-decoration:none}.primary{color:#fff;background:var(--navy);box-shadow:0 5px 12px #172c4310}.primary:active{background:#223e5b}.secondary{background:var(--white);border-color:var(--line);color:var(--ink)}.secondary:active{background:#eef1f4}.quiet{background:transparent;color:var(--muted);min-height:42px;font-size:13px}.photo-input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}.footer{margin-top:25px;text-align:center;font-size:11px;color:var(--muted);line-height:1.7}.footer svg{vertical-align:-2px;margin-right:5px}.result{border-radius:23px;background:var(--white);padding:29px 24px;border:1px solid var(--line);box-shadow:0 12px 28px #172c4307}.check{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#edf5f1;color:var(--success);margin-bottom:19px}.result-label{text-transform:uppercase;letter-spacing:.11em;font-size:10px;color:var(--muted);font-weight:700}.result-name{font-weight:750;letter-spacing:-.025em;font-size:26px;line-height:1.25;margin:6px 0 8px;overflow-wrap:anywhere}.result-club{color:var(--muted);font-size:14px;margin:0;overflow-wrap:anywhere}.result-divider{border:none;border-top:1px solid var(--line);margin:22px 0}.result-detail{font-size:13px;color:var(--muted);margin:0}.result-actions{margin-top:20px}.blocked{border:1px solid #e6c6bd;background:#fff9f5;border-radius:18px;padding:20px;font-size:14px;color:#754238;margin:20px 0}.blocked strong{display:block;margin-bottom:8px;color:#58362f}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:650px){.app{padding-top:40px}.camera-card{aspect-ratio:6/5}h1{font-size:35px}.top{margin-bottom:36px}.actions{grid-template-columns:1fr 1fr}.actions .quiet{grid-column:1/-1}}@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s,transform .15s}.btn:active{transform:translateY(1px)}.result{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+  </style>
+  <script src="./jsQR.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 5h5v5H4zM15 5h5v5h-5zM4 16h5v5H4zM15 16h2v2h3v3h-5zM12 3v18" stroke="currentColor" stroke-width="1.7"/></svg></div><div><div class="brand-name">JUDO 3.0</div><div class="brand-version">COMPÉTITION</div></div></div>
+      <button class="close" id="close-top" type="button" aria-label="Revenir à l’application"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </header>
+    <section id="scanner-view" aria-labelledby="page-title">
+      <h1 id="page-title">Scanner un judoka</h1>
+      <p class="intro">Place le QR dans le cadre. La fiche sera transmise à ton écran de pesée.</p>
+      <div class="blocked" id="blocked" hidden><strong>Ouvre le scanner depuis Judo 3.0</strong><span>Retourne dans l’application et touche « Scanner ». Cela permet de renvoyer la fiche au bon écran.</span></div>
+      <div class="camera-card" id="camera-card">
+        <video class="video" id="camera" autoplay muted playsinline aria-label="Aperçu de la caméra"></video>
+        <div class="camera-shade"></div>
+        <div class="placeholder" id="placeholder"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 16h8l4-6h10l4 6h8v24H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="24" cy="27" r="8" stroke="currentColor" stroke-width="1.8"/></svg><strong>Prêt à scanner</strong><span>Active la caméra arrière ou prends une photo du QR.</span></div>
+        <div class="scan-frame" aria-hidden="true"></div><div class="live-badge" aria-hidden="true">LECTURE EN COURS</div><div class="scan-hint">Rapproche le QR et maintiens le téléphone stable</div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">La caméra s’active uniquement lorsque tu le demandes.</p>
+      <div class="actions">
+        <button class="btn primary" id="start-camera" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v14H3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="4" stroke="currentColor" stroke-width="1.7"/></svg><span>Activer la caméra</span></button>
+        <button class="btn secondary" id="take-photo" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15" cy="8" r="1.3" fill="currentColor"/></svg>Prendre une photo</button>
+        <input id="photo" class="photo-input" type="file" accept="image/*" capture="environment" aria-label="Photo du QR à lire">
+        <button class="btn quiet" id="stop-camera" type="button" hidden>Mettre la caméra en pause</button>
+      </div>
+    </section>
+    <section id="result-view" aria-labelledby="result-title" hidden>
+      <div class="result">
+        <div class="check" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="result-label" id="result-title">QR reconnu</div><h1 class="result-name" id="result-name"></h1><p class="result-club" id="result-club"></p>
+        <hr class="result-divider"><p class="result-detail" id="transfer-status" role="status" aria-live="polite">Transmission à l’application…</p>
+      </div>
+      <div class="actions result-actions"><button class="btn primary" id="return-app" type="button">Revenir à la pesée <span aria-hidden="true">→</span></button><button class="btn secondary" id="resend" type="button">Renvoyer la fiche</button></div>
+      <button class="btn quiet" id="scan-again" type="button">Reprendre la lecture</button>
+    </section>
+    <footer class="footer"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1" stroke="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor"/></svg>Lecture locale sur ton appareil<br>Aucune photo enregistrée ou envoyée</footer>
+    <canvas id="frame" hidden></canvas>
+  </main>
+  <script id="scanner-core">
+  /* Pure validation helpers. No QR value is used as a URL or as markup. */
+  window.JudoScannerCore = (function () {
+    'use strict';
+    function parseLaunch(search) {
+      var params = new URLSearchParams(search);
+      if (params.getAll('origin').length !== 1 || params.getAll('nonce').length !== 1) return null;
+      var rawOrigin = params.get('origin');
+      var nonce = params.get('nonce');
+      if (!/^[a-zA-Z0-9_-]{16,128}$/.test(nonce || '')) return null;
+      var target;
+      try { target = new URL(rawOrigin); } catch (error) { return null; }
+      if (target.protocol !== 'https:' || target.username || target.password || target.port || target.origin !== rawOrigin) return null;
+      if (target.hostname !== 'script.google.com' && !/^[a-z0-9.-]+\.googleusercontent\.com$/.test(target.hostname)) return null;
+      return Object.freeze({ origin: target.origin, nonce: nonce });
+    }
+    function validDate(value) {
+      if (!value) return true;
+      var match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/) || value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) return false;
+      var iso = value.indexOf('-') === 4;
+      var year = Number(match[iso ? 1 : 3]), month = Number(match[2]), day = Number(match[iso ? 3 : 1]);
+      var leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+      var lengths = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      return year >= 1900 && year <= 2200 && month >= 1 && month <= 12 && day >= 1 && day <= lengths[month - 1];
+    }
+    function recognize(raw) {
+      if (typeof raw !== 'string' || raw.length > 4096 || /[\r\n\u0000]/.test(raw)) return null;
+      var clean = raw.trim().replace(/^\uFEFF/, '');
+      var fields = clean.split(';');
+      if (fields[fields.length - 1] === '') fields.pop();
+      fields = fields.map(function (field) { return field.trim(); });
+      if (fields.length !== 4 && fields.length !== 5) return null;
+      if (!fields[0] || !fields[1] || !fields[2]) return null;
+      var sex = fields[3].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      if (['M', 'F', 'MASCULIN', 'FEMININ'].indexOf(sex) < 0 || !validDate(fields[4] || '')) return null;
+      return { text: clean, name: fields[0] + ' ' + fields[1], club: fields[2], legacy: fields.length === 4 || !fields[4] };
+    }
+    function isAcknowledgment(event, launch, opener) {
+      return !!(launch && opener && event.source === opener && event.origin === launch.origin && event.data && typeof event.data === 'object' && event.data.type === 'judo-qr-ack' && event.data.nonce === launch.nonce);
+    }
+    return Object.freeze({ parseLaunch: parseLaunch, recognize: recognize, isAcknowledgment: isAcknowledgment });
+  }());
+  </script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+    var core = window.JudoScannerCore;
+    var launch = core.parseLaunch(window.location.search);
+    var opener = window.opener;
+    var video = document.getElementById('camera');
+    var canvas = document.getElementById('frame');
+    var context = canvas.getContext('2d', { willReadFrequently: true });
+    var status = document.getElementById('status');
+    var startButton = document.getElementById('start-camera');
+    var stopButton = document.getElementById('stop-camera');
+    var photoButton = document.getElementById('take-photo');
+    var photoInput = document.getElementById('photo');
+    var stream = null, frameRequest = null, run = 0, lastFrame = 0, detector = null;
+    var pendingText = '', acknowledged = false, delivered = false, ackTimer = null;
+    var blocked = !launch || !opener || opener.closed;
+
+    function showStatus(message, kind) {
+      status.textContent = message;
+      status.className = 'status' + (kind ? ' ' + kind : '');
+    }
+    function stopCamera() {
+      run++;
+      if (frameRequest !== null) cancelAnimationFrame(frameRequest);
+      frameRequest = null;
+      if (stream) stream.getTracks().forEach(function (track) { track.stop(); });
+      stream = null;
+      video.pause();
+      video.srcObject = null;
+      document.getElementById('camera-card').classList.remove('active');
+      startButton.hidden = false;
+      startButton.disabled = blocked;
+      stopButton.hidden = true;
+      canvas.width = canvas.height = 0;
+    }
+    function returnToApp() {
+      stopCamera();
+      if (opener && !opener.closed) {
+        try { opener.focus(); } catch (error) { /* A browser may refuse focus across tabs. */ }
+      }
+      window.close();
+      document.getElementById('transfer-status').textContent = acknowledged ? 'La fiche est prête dans l’application. Reviens à son onglet pour valider la pesée.' : 'Reviens à l’onglet Judo 3.0 pour vérifier la réception de la fiche.';
+    }
+    function transmit() {
+      if (!launch || !opener || opener.closed || !pendingText) {
+        document.getElementById('transfer-status').textContent = 'L’écran de pesée n’est plus disponible. Rouvre le scanner depuis l’application.';
+        return;
+      }
+      // The exact origin and one-time nonce bind this response to the parent screen.
+      opener.postMessage({ type: 'judo-qr', text: pendingText, nonce: launch.nonce }, launch.origin);
+      delivered = true;
+      document.getElementById('transfer-status').textContent = 'QR transmis. Reviens à la pesée pour contrôler puis enregistrer la fiche.';
+      if (ackTimer) clearTimeout(ackTimer);
+      ackTimer = setTimeout(function () {
+        if (!acknowledged) document.getElementById('transfer-status').textContent = 'QR envoyé à l’application. Si la fiche n’apparaît pas, touche « Renvoyer la fiche ».';
+      }, 2000);
+    }
+    function accept(raw) {
+      var result = core.recognize(raw);
+      if (!result) {
+        showStatus('Ce QR ne correspond pas au format judoka attendu. Utilise la saisie manuelle dans l’application pour un autre format.', 'error');
+        return false;
+      }
+      stopCamera();
+      pendingText = result.text;
+      acknowledged = false;
+      document.getElementById('result-name').textContent = result.name;
+      document.getElementById('result-club').textContent = result.club;
+      document.getElementById('scanner-view').hidden = true;
+      document.getElementById('result-view').hidden = false;
+      document.getElementById('resend').disabled = false;
+      if (navigator.vibrate) navigator.vibrate(45);
+      transmit();
+      document.getElementById('return-app').focus({ preventScroll: true });
+      return true;
+    }
+    async function makeDetector() {
+      if (!window.BarcodeDetector) return null;
+      try {
+        if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+          var formats = await BarcodeDetector.getSupportedFormats();
+          if (formats.indexOf('qr_code') < 0) return null;
+        }
+        return new BarcodeDetector({ formats: ['qr_code'] });
+      } catch (error) { return null; }
+    }
+    async function decode(source, width, height, maxEdge) {
+      if (!width || !height) return null;
+      if (detector) {
+        try {
+          var found = await detector.detect(source);
+          if (found && found.length) {
+            var recognized = found.find(function (item) { return core.recognize(item.rawValue); });
+            return recognized ? recognized.rawValue : found[0].rawValue;
+          }
+        } catch (error) { detector = null; }
+      }
+      if (typeof window.jsQR !== 'function') return null;
+      var ratio = Math.min(1, maxEdge / Math.max(width, height));
+      canvas.width = Math.max(1, Math.round(width * ratio));
+      canvas.height = Math.max(1, Math.round(height * ratio));
+      context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      var pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      var code = window.jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: 'attemptBoth' });
+      return code ? code.data : null;
+    }
+    async function loop(stamp, ticket) {
+      if (ticket !== run || !stream || document.hidden) return;
+      if (stamp - lastFrame >= 170 && video.readyState >= 2) {
+        lastFrame = stamp;
+        try {
+          var raw = await decode(video, video.videoWidth, video.videoHeight, 1000);
+          if (ticket !== run) return;
+          if (raw && accept(raw)) return;
+        } catch (error) { showStatus('La lecture reprend… Garde le QR dans le cadre.'); }
+      }
+      if (ticket === run && stream) frameRequest = requestAnimationFrame(function (time) { loop(time, ticket); });
+    }
+    async function startCamera() {
+      if (blocked) return;
+      stopCamera();
+      var ticket = run;
+      startButton.disabled = true;
+      showStatus('Ouverture de la caméra…');
+      try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) throw { name: 'Unavailable' };
+        detector = await makeDetector();
+        if (!detector && typeof window.jsQR !== 'function') throw { name: 'DecoderUnavailable' };
+        var acquired = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 1280 } } });
+        if (ticket !== run || document.hidden) { acquired.getTracks().forEach(function (track) { track.stop(); }); return; }
+        stream = acquired;
+        video.srcObject = stream;
+        await video.play();
+        if (ticket !== run) return;
+        document.getElementById('camera-card').classList.add('active');
+        startButton.hidden = true;
+        stopButton.hidden = false;
+        showStatus('Centre le QR dans le cadre. La fiche sera transmise dès sa lecture.');
+        lastFrame = 0;
+        frameRequest = requestAnimationFrame(function (time) { loop(time, ticket); });
+      } catch (error) {
+        if (ticket !== run) return;
+        stopCamera();
+        var messages = {
+          NotAllowedError: 'L’accès à la caméra est refusé. Autorise-le dans ton navigateur, ou utilise « Prendre une photo ».',
+          NotFoundError: 'Aucune caméra disponible. Tu peux lire une photo du QR.',
+          NotReadableError: 'La caméra est utilisée par une autre application. Ferme-la puis réessaie.',
+          Unavailable: 'La caméra en direct n’est pas disponible dans ce navigateur. Utilise « Prendre une photo ».',
+          DecoderUnavailable: 'Le lecteur QR n’a pas pu être chargé. Rouvre cette page depuis l’application.'
+        };
+        showStatus(messages[error.name] || 'La caméra n’a pas pu démarrer. Réessaie ou prends une photo du QR.', 'error');
+      }
+    }
+    async function readPhoto(file) {
+      if (!file || blocked) return;
+      stopCamera();
+      var ticket = run;
+      if (file.type && !/^image\//.test(file.type)) { showStatus('Choisis une photo contenant le QR.', 'error'); return; }
+      if (file.size > 25 * 1024 * 1024) { showStatus('Cette photo est trop volumineuse. Prends une photo plus proche du QR.', 'error'); return; }
+      showStatus('Lecture de la photo sur ton appareil…');
+      photoButton.disabled = true;
+      var image = new Image();
+      var imageUrl = URL.createObjectURL(file);
+      try {
+        await new Promise(function (resolve, reject) { image.onload = resolve; image.onerror = reject; image.src = imageUrl; });
+        if (ticket !== run) return;
+        detector = await makeDetector();
+        if (!detector && typeof window.jsQR !== 'function') { showStatus('Le lecteur QR n’a pas pu être chargé. Rouvre cette page depuis l’application.', 'error'); return; }
+        var raw = await decode(image, image.naturalWidth, image.naturalHeight, 1920);
+        if (ticket !== run) return;
+        if (!raw) showStatus('Aucun QR lisible dans cette photo. Rapproche le QR, évite les reflets et réessaie.', 'error');
+        else accept(raw);
+      } catch (error) { if (ticket === run) showStatus('Cette photo n’a pas pu être lue. Prends une nouvelle photo du QR.', 'error'); }
+      finally {
+        URL.revokeObjectURL(imageUrl);
+        image.src = '';
+        photoInput.value = '';
+        photoButton.disabled = blocked;
+        canvas.width = canvas.height = 0;
+      }
+    }
+    if (blocked) {
+      document.getElementById('blocked').hidden = false;
+      startButton.disabled = photoButton.disabled = true;
+      showStatus('Le scanner doit être relié à un écran de pesée ouvert.', 'error');
+    }
+    startButton.addEventListener('click', startCamera);
+    stopButton.addEventListener('click', function () { stopCamera(); showStatus('Caméra en pause. Tu peux la réactiver quand tu es prêt.'); });
+    photoButton.addEventListener('click', function () { if (!blocked) photoInput.click(); });
+    photoInput.addEventListener('change', function () { readPhoto(photoInput.files && photoInput.files[0]); });
+    document.getElementById('close-top').addEventListener('click', returnToApp);
+    document.getElementById('return-app').addEventListener('click', returnToApp);
+    document.getElementById('resend').addEventListener('click', transmit);
+    document.getElementById('scan-again').addEventListener('click', function () {
+      pendingText = '';
+      acknowledged = false;
+      document.getElementById('result-name').textContent = '';
+      document.getElementById('result-club').textContent = '';
+      document.getElementById('result-view').hidden = true;
+      document.getElementById('scanner-view').hidden = false;
+      showStatus('Prêt pour une nouvelle lecture.');
+      startButton.focus();
+    });
+    window.addEventListener('message', function (event) {
+      if (!core.isAcknowledgment(event, launch, opener) || !delivered) return;
+      acknowledged = true;
+      pendingText = '';
+      if (ackTimer) clearTimeout(ackTimer);
+      document.getElementById('transfer-status').textContent = 'Fiche reçue par Judo 3.0. Reviens à la pesée pour la contrôler et l’enregistrer.';
+      document.getElementById('resend').disabled = true;
+      document.getElementById('scan-again').hidden = true;
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stopCamera(); if (!pendingText && !acknowledged) showStatus('Caméra en pause. Réactive-la pour reprendre la lecture.'); }
+    });
+    window.addEventListener('pagehide', function () { stopCamera(); pendingText = ''; if (ackTimer) clearTimeout(ackTimer); });
+  });
+  </script>
+</body>
+</html>
