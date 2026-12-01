@@ -3,9 +3,27 @@ JUDO 3.0 — SCANNER CAMÉRA AUTONOME
 
 Statut de livraison
 ------------------
-Les sources du scanner sont préparées. Sa publication et les essais caméra sur
-iPhone/iPad restent à effectuer. Le scanner externe ne doit pas être configuré
-dans l'application tant que son adresse HTTPS n'est pas accessible.
+Le scanner est publié, accessible en HTTPS et activé dans Judo 3.0 :
+https://mlahmer-tech.github.io/QR_Code_Judo/scanner-judo3/
+
+La propriété Apps Script J3_SCANNER_URL est renseignée. Après actualisation de
+l'application, « Scan en direct » ouvre correctement la fenêtre du scanner.
+
+Publication des fichiers :
+Commit : 000e4b9261c77837742e440d07e0cb568f1c9458
+GitHub Pages : https://github.com/mlahmer-tech/QR_Code_Judo/actions/runs/46755909927
+Résultat du déploiement : succès.
+
+Le parcours photo du scanner externe a été vérifié de bout en bout : sélection
+d'un PNG QR fictif, décodage local, fermeture de la fenêtre après réception et
+retour dans la fiche « Nouvelle inscription » de Judo 3.0 avec l'identité, le
+club, le sexe, la naissance et la catégorie attendus. Aucune inscription n'a
+été enregistrée ; la compétition reste vide avec pesée ouverte.
+
+La caméra vidéo physique d'un iPhone/iPad reste à vérifier. Le parcours photo
+intégré directement dans l'iframe Google n'a pas été validé : le sélecteur de
+fichier automatisé avait expiré. Cette limite est distincte du parcours photo
+du scanner externe, qui a réussi.
 
 Contenu du dossier à publier
 ---------------------------
@@ -20,8 +38,8 @@ avec les sources et sa licence intégrale, sans remplacer ce fichier par un lien
 vers un CDN. Aucun jeton, secret, accès Drive ou donnée de compétition n'est
 nécessaire dans ce dossier.
 
-Publication depuis le dépôt QR existant
----------------------------------------
+Republication ou réinstallation depuis le dépôt QR existant
+----------------------------------------------------------
 1. Utiliser un compte ayant le droit d'écrire dans le dépôt et consulter sa
    configuration Pages pour identifier la branche et le répertoire publiés.
 2. Ajouter le dossier scanner-judo3 à cet emplacement, sans remplacer le
@@ -33,8 +51,15 @@ Publication depuis le dépôt QR existant
 5. Vérifier que index.html et jsQR.js chargent correctement. Ouvert directement,
    le scanner doit afficher « Ouvre le scanner depuis Judo 3.0 » et désactiver
    caméra/photo : c'est le comportement attendu sans écran parent.
-6. Renseigner cette adresse vérifiée dans scannerUrl de la configuration de
-   Judo 3.0, puis ouvrir le scanner depuis l'écran de pesée pour la recette.
+6. Dans les propriétés du script Apps Script Judo 3.0, renseigner la propriété
+   facultative J3_SCANNER_URL avec cette adresse vérifiée, puis actualiser
+   l'application et ouvrir le scanner depuis l'écran de pesée pour la recette.
+   L'adresse doit être sous le préfixe HTTPS autorisé :
+   https://mlahmer-tech.github.io/QR_Code_Judo/scanner-judo3/
+   Ne pas ajouter de paramètres ni de fragment : l'interface crée les
+   paramètres de retour pour chaque ouverture. Tant que la page n'est pas
+   publiée et testée, laisser cette propriété absente ; le scanner reste
+   désactivé dans l'application. Modifier project.json seul ne l'active pas.
 
 Contrat avec l'application parent
 --------------------------------
@@ -103,8 +128,16 @@ Lecture et confidentialité
   champs sont reconnus. Le format historique Drive à ordre différent nécessite
   un choix explicite dans l'application et n'est pas transféré automatiquement.
 
-Recette à exécuter après publication
------------------------------------
+Recette réalisée et contrôles sur téléphone
+-------------------------------------------
+Réalisé : accès direct sans parent bloqué, ouverture depuis Judo 3.0, sélection
+d'une image QR fictive, retour dans la bonne fiche et absence d'enregistrement
+automatique. La preuve détaillée figure dans le paquet de sources Judo 3.0 :
+qa/scanner-browser-acceptance.json.
+
+Sur les appareils utilisés en compétition, vérifier encore le flux caméra
+physique et les cas suivants ; le succès du parcours photo ne les remplace pas.
+
 1. Ouvrir le scanner depuis la pesée et autoriser la caméra.
 2. Scanner un QR fictif à cinq champs ; vérifier l'identité, le club et le retour
    dans la fiche. La pesée ne doit pas être enregistrée automatiquement.
